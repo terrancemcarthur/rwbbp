@@ -10,23 +10,37 @@ navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', 
   navigation.classList.remove('open');
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
-document.querySelector('#contact-form').addEventListener('submit', event => {
+const contactForm = document.querySelector('#contact-form');
+contactForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const message = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
+  const button = contactForm.querySelector('button[type="submit"]');
   const result = document.querySelector('#form-result');
-  result.replaceChildren();
-  const summary = document.createElement('div');
-  summary.textContent = 'Your inquiry is ready to copy. It has not been sent.\n\n' + message;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = 'Copy inquiry';
-  button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(message); button.textContent = 'Copied'; }
-    catch { button.textContent = 'Select and copy the text above'; }
-  });
-  result.append(summary, button);
-  result.hidden = false;
+  const originalLabel = button.innerHTML;
+  button.disabled = true;
+  button.textContent = 'Sending…';
+  result.hidden = true;
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(new FormData(contactForm)).toString()
+    });
+    if (!response.ok) throw new Error('Submission rejected');
+    contactForm.reset();
+    result.textContent = 'Thank you. Your inquiry has been submitted to RWBBP.';
+    result.hidden = false;
+  } catch {
+    result.replaceChildren();
+    result.append('Your inquiry could not be sent. Please try again, call (855) 428-2488, or email ');
+    const link = document.createElement('a');
+    link.href = 'mailto:terrance@rwbbp.com';
+    link.textContent = 'terrance@rwbbp.com';
+    result.append(link, '. Your entries have been kept.');
+    result.hidden = false;
+  } finally {
+    button.disabled = false;
+    button.innerHTML = originalLabel;
+  }
 });
 
 const slider = document.querySelector('.vehicle-slider');

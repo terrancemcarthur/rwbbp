@@ -10,7 +10,7 @@ From `/workspace/rwbbp`, run `npm start`. The server listens on port 3000 (overr
 
 The business name is RWBBP. RWBBP distributes roofing, drywall, and insulation across the United States. Website copy reflects that distributor role. Specific availability, order terms, delivery coverage, and contact details need business confirmation before launch.
 
-The inquiry form validates input and prepares a copyable message. It does not deliver inquiries or store submissions. Connect a delivery service or add an approved business email before launch.
+The inquiry form submits to Netlify Forms. Enable form detection and an email notification to terrance@rwbbp.com in the Netlify project before relying on email delivery. The local Node server does not accept submissions. See the configuration steps below.
 
 ## Sitemap
 
@@ -25,3 +25,13 @@ Reviewed against Apple's [App icons guidance](https://developer.apple.com/design
 ## Suggested Instagram bio
 
 Roofing, drywall & insulation distributed across the U.S. Building materials. Personal service. Talk supply & delivery at rwbbp.com.
+
+
+## Contact form delivery — Netlify
+
+1. Enable form detection in the Netlify project and deploy this commit. Netlify should detect the static HTML form named `contact`.
+2. In the project’s Forms / form notifications settings, add an email notification for `contact` to `terrance@rwbbp.com`. Menu labels may differ by dashboard version. Recipient configuration is in Netlify, not the HTML or repository.
+3. Submit a real test inquiry on the deployed site. Verify it appears under Forms and arrives in Terrance’s inbox; check spam filtering and any notification verification prompts. A form acceptance alone does not prove inbox delivery.
+4. Check plan submission quotas, spam handling, and billing. Submissions can contain customer information; restrict dashboard access and manage retention.
+
+No SMTP/API credentials are required for the native integration. Without JavaScript, the form posts normally and redirects to `/thank-you.html`. JavaScript shows inline success only after a successful response, retains entries on failure, and disables duplicate clicks while pending. A honeypot is included. The local Node server returns 405 for POST requests so local testing cannot falsely claim a submission succeeded.
