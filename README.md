@@ -35,3 +35,7 @@ Roofing, drywall & insulation distributed across the U.S. Building materials. Pe
 4. Check plan submission quotas, spam handling, and billing. Submissions can contain customer information; restrict dashboard access and manage retention.
 
 No SMTP/API credentials are required for the native integration. Without JavaScript, the form posts normally and redirects to `/thank-you.html`. JavaScript shows inline success only after a successful response, retains entries on failure, and disables duplicate clicks while pending. A honeypot is included. The local Node server returns 405 for POST requests so local testing cannot falsely claim a submission succeeded.
+
+## Concept A web branding
+
+The customer selected the three-letter RWB mark from the first Concept A logo on December 8, 2026. The corporate name, domain, email, and phone remain RWBBP Inc., rwbbp.com, terrance@rwbbp.com, and (855) 428-2488. Primary web artwork is `assets/logo-concept-a-primary.svg`; the white reverse variant is `assets/logo-concept-a-reverse.svg`. Navy #0B2345, American Red #BF0A30, White #FFFFFF; Steel Gray #A7A9AC is supporting only. The web SVG is a recreation from the concept board, not the original traced SVG/EPS package; replace with supplied master artwork when available. Typography is outlined for consistent rendering. The email signature, OG image, vehicle renders and icons use the new direction. This work does not establish trademark clearance.
