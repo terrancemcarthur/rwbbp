@@ -39,3 +39,5 @@ No SMTP/API credentials are required for the native integration. Without JavaScr
 ## Concept A web branding
 
 The customer selected the three-letter RWB mark from the first Concept A logo on December 8, 2026. The corporate name, domain, email, and phone remain RWBBP Inc., rwbbp.com, terrance@rwbbp.com, and (855) 428-2488. Primary web artwork is `assets/logo-concept-a-primary.svg`; the white reverse variant is `assets/logo-concept-a-reverse.svg`. Navy #0B2345, American Red #BF0A30, White #FFFFFF; Steel Gray #A7A9AC is supporting only. The web SVG is a recreation from the concept board, not the original traced SVG/EPS package; replace with supplied master artwork when available. Typography is outlined for consistent rendering. The email signature, OG image, vehicle renders and icons use the new direction. This work does not establish trademark clearance.
+
+Logo correction: the active site logo PNG is an exact crop of the first RWB logo from the customer-provided Concept A board, not the recreated SVG. The same crop is used for the email signature and centered on the OG image. Its white background is retained; source resolution is 472 × 169 pixels.
