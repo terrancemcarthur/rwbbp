@@ -23,3 +23,5 @@
 .brand .brand-logo{display:block;object-fit:contain;aspect-ratio:472/169;height:auto;flex-shrink:0}.concept-about img{object-fit:contain;aspect-ratio:472/169;height:auto}
 
 .brand .brand-logo{width:210px;aspect-ratio:472/169;height:auto}@media(max-width:1100px){.brand .brand-logo{width:190px}}@media(max-width:720px){.brand .brand-logo{width:175px}}
+/* About section: neutral white, with no colored panel behind the original logo. */
+.about{background:#fff}.about-mark.concept-about{background:transparent;border:0;box-shadow:none}.concept-about img{mix-blend-mode:multiply}
