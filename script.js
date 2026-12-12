@@ -63,7 +63,6 @@ const slider = document.querySelector('.vehicle-slider');
 if (slider) {
   const slides = [...slider.querySelectorAll('.vehicle-slide')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = slider.querySelector('.carousel-toggle');
   let current = 0;
   let paused = reducedMotion.matches;
   let timer;
@@ -94,11 +93,8 @@ if (slider) {
   }
   function schedule() {
     clearInterval(timer);
-    toggle.textContent = paused ? 'Play animation' : 'Pause animation';
-    toggle.setAttribute('aria-label', paused ? 'Play automatic vehicle rotation' : 'Pause automatic vehicle rotation');
     if (!paused && !document.hidden) timer = setInterval(rotate, 5000);
   }
-  toggle.addEventListener('click', () => { paused = !paused; schedule(); });
   reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; schedule(); });
   document.addEventListener('visibilitychange', schedule);
   schedule();
