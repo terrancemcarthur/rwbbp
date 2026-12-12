@@ -10,3 +10,7 @@
 .about-mark.concept-about{max-width:236px}.concept-about img{max-width:236px}
 
 .contact-email a{color:white;text-decoration:underline;text-underline-offset:4px}.contact .contact-email{font-size:15px;margin-top:16px}
+/* Anchor each shadow to the image canvas, so controls/captions cannot move it. */
+.vehicle-slider.truck-art::before{content:none}.vehicle-slide{position:relative;isolation:isolate}.vehicle-slide::before{content:"";position:absolute;z-index:0;pointer-events:none;left:4%;right:3%;top:73%;height:6%;background:radial-gradient(ellipse at center,rgba(0,8,18,.75) 0%,rgba(0,8,18,.5) 40%,rgba(0,8,18,0) 74%);filter:blur(clamp(2px,.35vw,5px));transform:rotate(-5deg)}.vehicle-slide:nth-child(2)::before{left:2%;right:2%;top:73%;height:5%;transform:rotate(-3deg)}.vehicle-slide .hero-truck{position:relative;z-index:1}
+/* A cool neutral section break; the approved PNG blends into the background. */
+.about{background:#f1f5f9;border-top:1px solid #dce4ec;border-bottom:1px solid #dce4ec;padding-block:76px}.about-mark.concept-about{background:transparent;border:0;box-shadow:none}.concept-about img{mix-blend-mode:multiply}.about-copy{padding-left:28px;border-left:3px solid var(--red)}.about-copy h2{margin-bottom:24px}@media(max-width:720px){.about{padding-block:52px}.about-grid{gap:30px}.about-copy{padding-left:18px}.about-mark.concept-about{padding:0 0 6px}}
