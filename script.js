@@ -62,9 +62,7 @@ document.addEventListener('keydown', event => {
 const slider = document.querySelector('.vehicle-slider');
 if (slider) {
   const slides = [...slider.querySelectorAll('.vehicle-slide')];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let paused = reducedMotion.matches;
   let timer;
   let loading = false;
   async function rotate() {
@@ -73,6 +71,7 @@ if (slider) {
     const next = (current + 1) % slides.length;
     const img = slides[next].querySelector('img');
     try {
+      img.loading = 'eager';
       if (img.dataset.src) {
         if (img.dataset.srcset) img.srcset = img.dataset.srcset;
         img.src = img.dataset.src;
@@ -80,7 +79,7 @@ if (slider) {
         delete img.dataset.srcset;
       }
       await img.decode();
-      if (paused || document.hidden) return;
+      if (document.hidden) return;
       current = next;
       slides.forEach((slide, index) => {
         const active = index === current;
@@ -93,9 +92,8 @@ if (slider) {
   }
   function schedule() {
     clearInterval(timer);
-    if (!paused && !document.hidden) timer = setInterval(rotate, 5000);
+    if (!document.hidden) timer = setInterval(rotate, 5000);
   }
-  reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; schedule(); });
   document.addEventListener('visibilitychange', schedule);
   schedule();
 }

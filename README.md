@@ -55,3 +55,5 @@ Logo correction: the active site logo PNG is an exact crop of the first RWB logo
 - Browser QA covered 320–1440px, hero non-overlap, early mobile CTA, keyboard menu, local fonts, deferred train, product prefill, play/pause and form errors/mocked success. Mocked success does not establish real inbox delivery.
 
 Live deployment verification: new hero/headers were observed after commit 9ac2943. One labeled internal Netlify contact-form POST returned HTTP 404; no submission or inbox delivery was confirmed. Account owner must enable form detection and redeploy, verify `contact` registration, configure notification to terrance@rwbbp.com, then test dashboard/inbox. Direct phone/email remain visible as fallbacks.
+
+Vehicle carousel now always rotates while the page is visible, including on reduced-motion systems; the reduced-motion CSS disables visual transitions. Hidden pages suspend the timer. Deferred next images are switched to eager before decoding to avoid hidden-image lazy-loading stalls. Contact shadows are attached to individual slide canvases at the tire line.
