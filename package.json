@@ -2,5 +2,10 @@
   "name": "rwb-building-products",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"start": "node server.js", "check": "node --check server.js && node --check script.js"}
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check script.js && node --check build.js && node --check email-signature.js",
+    "build": "node build.js",
+    "test": "node --test server.test.js"
+  }
 }

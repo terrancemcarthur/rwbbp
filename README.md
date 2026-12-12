@@ -41,3 +41,15 @@ No SMTP/API credentials are required for the native integration. Without JavaScr
 The customer selected the three-letter RWB mark from the first Concept A logo on December 8, 2026. The corporate name, domain, email, and phone remain RWBBP Inc., rwbbp.com, terrance@rwbbp.com, and (855) 428-2488. Primary web artwork is `assets/logo-concept-a-primary.svg`; the white reverse variant is `assets/logo-concept-a-reverse.svg`. Navy #0B2345, American Red #BF0A30, White #FFFFFF; Steel Gray #A7A9AC is supporting only. The web SVG is a recreation from the concept board, not the original traced SVG/EPS package; replace with supplied master artwork when available. Typography is outlined for consistent rendering. The email signature, OG image, vehicle renders and icons use the new direction. This work does not establish trademark clearance.
 
 Logo correction: the active site logo PNG is an exact crop of the first RWB logo from the customer-provided Concept A board, not the recreated SVG. The same crop is used for the email signature and centered on the OG image. Its white background is retained; source resolution is 472 × 169 pixels.
+
+
+## December 2026 UX, performance and security update
+
+- Approved RWB PNG is unchanged. Header/about placements are limited to 205px/236px for the 472px source. No logo was traced or regenerated. White about section is preserved.
+- Homepage uses responsive WebP derivatives (480/960/1440px) from existing PNGs. Masters remain unchanged. Product images are lazy; the train source loads only when rotation first needs it. Pause/play and reduced-motion handling are supported.
+- Fonts are self-hosted in `assets/fonts/` with the original SIL OFL licenses. `fonts.css` uses font-display swap. Privacy notice reflects this.
+- Product cards preselect the category. Company, product, quantity with unit, ZIP and required timing are optional; name/email/message remain required. Native validation and honeypot remain. Client-side validation is convenience, not a security boundary; Netlify handles spam and server processing.
+- `npm run build` creates `public/` using an allowlist. `netlify.toml` publishes that directory. Do not override publish to repository root; internal server/tests/README/design files must not be public.
+- `_headers` adds nosniff, frame protection, referrer and feature policies. CSP is REPORT-ONLY, not enforced protection. No report endpoint is configured; check browser console/devtools and production dependencies before enforcing or adding reporting. HSTS is already supplied by hosting.
+- `npm test` checks local public-file restrictions, malformed URL handling, headers and POST rejection. Local Node does not deliver forms; real email delivery requires Netlify Forms detection and contact notifications to terrance@rwbbp.com.
+- Browser QA covered 320–1440px, hero non-overlap, early mobile CTA, keyboard menu, local fonts, deferred train, product prefill, play/pause and form errors/mocked success. Mocked success does not establish real inbox delivery.
