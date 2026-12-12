@@ -8,3 +8,5 @@
 
 /* Source is 472px wide; keep brand placements within a sharp 2x display size. */
 .about-mark.concept-about{max-width:236px}.concept-about img{max-width:236px}
+
+.contact-email a{color:white;text-decoration:underline;text-underline-offset:4px}.contact .contact-email{font-size:15px;margin-top:16px}
